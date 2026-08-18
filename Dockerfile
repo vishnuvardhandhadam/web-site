@@ -1,5 +1,10 @@
-FROM ubuntu
-RUN apt update
-RUN apt install apche2 -y
-COPY . /var/www/html
-CMD ["apache2ctl", "-D", "FOREGROUND"]
+FROM nginx:alpine
+
+
+COPY index.html /usr/share/nginx/html/
+COPY style.css /usr/share/nginx/html/
+# Expose port 80
+EXPOSE 80
+
+# Start Nginx
+CMD ["nginx", "-g", "daemon off;"]
